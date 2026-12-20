@@ -21,6 +21,7 @@ internal class QualityAndDurabilityMod : Mod
     public QualityAndDurabilityMod(ModContentPack content) : base(content)
     {
         Instance = this;
+        Settings = GetSettings<QualityAndDurabilitySettings>();
         currentVersion =
             VersionFromManifest.GetVersionFromModMetaData(content.ModMetaData);
     }
