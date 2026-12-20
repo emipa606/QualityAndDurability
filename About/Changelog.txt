@@ -1,5 +1,8 @@
 # Changelog for QualityAndDurability
 
+1.7.3 - Fixed settings loading, thanks VincentRoth
+
+
 1.7.2 - Updated french translation, thanks VincentRoth
 
 

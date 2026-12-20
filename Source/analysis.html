@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Quality And Durability (Continued) analysis</title>
+</head>
+<body>
+<h1>Quality And Durability (Continued) analysis</h1>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="highest-priority">Highest Priority</h4>
+<ul>
+<li><strong>Priority:</strong> High
+<ul>
+<li><strong>Title:</strong> Prevent mod setting access during save loading</li>
+<li><strong>Implementation Idea:</strong> Modify the <code>CompQuality_SetQuality</code> and <code>Thing_MaxHitPoints</code> classes to check if the game is currently loading a save before accessing mod settings. This can be done by checking <code>CurrentGame.IsLoading</code>.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/io1DmrYC">Trello Card</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h3>
+<p>None found.</p>
+<h3 id="deferred-work">Deferred Work</h3>
+<ul>
+<li><strong>Priority:</strong> Low
+<ul>
+<li><strong>Title:</strong> Investigate and refactor code for better maintainability</li>
+<li><strong>Implementation Idea:</strong> Review the Harmony patches and refactor them to reduce complexity and improve readability. This may involve breaking down large methods or reorganizing the code.</li>
+<li><strong>Confidence:</strong> Medium</li>
+<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>

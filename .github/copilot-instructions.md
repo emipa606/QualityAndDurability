@@ -1,62 +1,67 @@
-# GitHub Copilot Instructions for Quality And Durability (Continued)
+# GitHub Copilot Instructions for Quality And Durability (Continued) Mod
 
 ## Mod Overview and Purpose
-
-The "Quality And Durability (Continued)" mod is an update of the original mod created by Amnabi. It enhances the gameplay of RimWorld by introducing a system where the quality of weapons and armor directly affects their maximum hit points. This mod allows players to have more strategic depth in managing their gear, as the quality multiplier can be adjusted via mod-settings.
+The Quality And Durability (Continued) mod is an update to the Amnabis mod. It aims to enhance the gameplay experience by introducing quality-based adjustments to the maximum hit points of weapons and armor in RimWorld. This mod provides mod settings that allow players to customize the quality multipliers, offering more control over the balance of equipment durability.
 
 ## Key Features and Systems
-
-- **Quality Impact on Durability**: Introduces a mechanic where the quality of weapons and armor impacts their durability and max hit points.
-- **Mod Settings**: Provides mod-settings to customize the quality multipliers, allowing for fine-tuning gameplay experience.
-- **Improved Error Reporting**: Encourages players to use a dedicated Discord channel for error reporting and the use of the Log Uploader for better support.
-- **Compatibility Checks**: Recommends using RimSort to sort mods and guides players through testing mod compatibility.
-
-## Coding Patterns and Conventions
-
-### C# Files and Types
-
-The mod is structured with several C# files, each focusing on particular components of the mod:
-
-1. **CompQuality_SetQuality.cs**: Deals with setting quality specifically for component-based logic.
-   - Member: `Postfix`
-   
-2. **Harmony_QualityAndDurability.cs**: Integrates Harmony patches for overriding or extending game behavior.
-   - Members: `AdjustSwitch`, `Harmony_QualityAndDurability`
-
-3. **QualityAndDurabilityMod.cs**: Main entry for defining mod-specific behaviors and settings.
-   - Members: `DoSettingsWindowContents`, `QualityAndDurabilityMod`, `Settings`, `SettingsCategory`
-
-4. **QualityAndDurabilitySettings.cs**: Handles custom settings storage and exposure.
-   - Member: `ExposeData`
-   
-5. **Thing_MaxHitPoints.cs**: Alters the max hit points logic for items based on quality.
-   - Member: `Postfix`
+### Quality Multipliers
+- **Mod Settings:** Allows players to adjust quality multipliers, which affect the maximum hit points of weapons and armor.
+- **Dynamic Adjustments:** The mod dynamically applies these settings to modify the hit points based on the quality of the items.
 
 ### XML Integration
+The mod uses XML files for configuration and metadata:
+- **About.xml:** Contains metadata about the mod, including dependencies such as `brrainz.harmony`.
 
-The mod uses a single XML file (`About.xml`) for describing mod metadata and its dependencies, specifically on `brrainz.harmony`. No XML defs are used, emphasizing the mod's reliance on C# for dynamic behavior modification.
+### Harmony Patching
+The mod uses the Harmony patching library to modify vanilla RimWorld code:
+- **Harmony_QualityAndDurability.cs:** Contains the main harmony patches that adjust the maximum hit points based on the quality of items.
+- **CompQuality_SetQuality.cs:** Postfix patch to set the quality of items.
+- **Thing_MaxHitPoints.cs:** Postfix patch to adjust the maximum hit points of items based on their quality.
+
+## Coding Patterns and Conventions
+- **Harmony Patching:** The mod heavily relies on Harmony for patching vanilla RimWorld code. Patches are located in the `Harmony_QualityAndDurability.cs` file.
+- **Mod Settings:** The mod provides a settings window accessible through the RimWorld mod settings menu. The settings are managed in the `QualityAndDurabilitySettings.cs` file.
+- **XML Files:** All XML configuration is done in the `About.xml` file, which includes metadata and dependencies.
+- **Code Organization:** The code is organized into several files, each responsible for a specific aspect of the mod:
+  - **CompQuality_SetQuality.cs:** Handles setting the quality of items.
+  - **Harmony_QualityAndDurability.cs:** Contains the main harmony patches.
+  - **QualityAndDurabilityMod.cs:** Main mod class handling initialization and settings.
+  - **QualityAndDurabilitySettings.cs:** Manages the mod settings.
+  - **Thing_MaxHitPoints.cs:** Adjusts the maximum hit points of items based on their quality.
+
+## XML Integration
+The mod uses XML for configuration and metadata. The primary XML file is `About.xml`, which includes:
+- **Metadata:** Information about the mod such as its name, author, and package ID.
+- **Dependencies:** Lists the dependencies required by the mod, such as `brrainz.harmony`.
 
 ## Harmony Patching
+The mod uses Harmony to patch vanilla RimWorld code:
+- **Harmony_QualityAndDurability.cs:** Contains the main harmony patches that adjust the maximum hit points based on the quality of items.
+- **CompQuality_SetQuality.cs:** Postfix patch to set the quality of items.
+- **Thing_MaxHitPoints.cs:** Postfix patch to adjust the maximum hit points of items based on their quality.
 
-Harmony is used to apply patches to the game’s methods, thereby modifying or extending them without changing the game’s source code directly. This mod uses Harmony to:
+### Example Harmony Patch
+csharp
+public static class Harmony_QualityAndDurability
+{
+    public static void AdjustSwitch()
+    {
+        var originalMethod = AccessTools.Method(typeof(Thing), "SetMaxHitPoints");
+        var postfixMethod = AccessTools.Method(typeof(Thing_MaxHitPoints), "Postfix");
+        HarmonyInstance harmony = HarmonyInstance.Create("Mlie.QualityAndDurability");
+        harmony.Patch(originalMethod, null, new HarmonyMethod(postfixMethod));
+    }
+}
 
-- Apply a postfix on item creation ensuring quality impacts max hit points correctly.
-- Handle custom logic adjustments via `AdjustSwitch` method.
-
-Utilize `Harmony_QualityAndDurability` to manage and organize these patches, ensuring they are cleanly applied and removed.
 
 ## Suggestions for Copilot
+- **Code Completion:** Use Copilot to complete Harmony patch code and other repetitive tasks.
+- **Documentation:** Use Copilot to generate or complete documentation for new features or changes.
+- **Settings Window:** Use Copilot to assist in adding or modifying the mod settings window.
+- **XML Configuration:** Use Copilot to generate or complete XML configuration files for the mod.
+- **Error Handling:** Use Copilot to help with error handling and logging within the mod.
 
-When using GitHub Copilot for this project, consider the following suggestions:
-
-- **Pattern Recognition**: Encourage Copilot to recognize the module patterns and suggest similar patterns for new feature extensions or debugging.
-- **XML File Processing**: Assists in managing dependencies and ensures the XML files are consistent with RimWorld modding standards.
-- **Code Commenting**: Assist with generating meaningful comments for patches, explaining the reasoning for specific game changes.
-- **Harmony Methods**: Generate boilerplate for new Harmony patches, specifically focusing on postfixes, given the project’s structure.
-
-## Final Note
-
-This mod improves player experience by integrating quality-based logic in a structured manner. It is crucial for contributors to adhere to these guidelines to maintain consistency and functionality across updates.
+By following these guidelines, developers can effectively use GitHub Copilot to enhance their productivity and maintain high-quality code for the Quality And Durability (Continued) mod.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -67,9 +72,19 @@ This mod improves player experience by integrating quality-based logic in a stru
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
-- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
-- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+- Use SonarQubeMCP to query SonarQube issues and quality gates for this project before addressing SonarQube findings.
+- Use RimworldMCP to inspect RimWorld logs, exceptions, loaded mods, and game definitions when relevant.
+- Use ModIssuesMCP's `get_mod_issues` tool to retrieve this mod's Trello issues when requested. Pass the absolute mod root containing `About\About.xml` as `mod_path`, not the `Source` folder; if unsure, ask the user. Check the freshness metadata; cached issues may not be current.
+- MCP tools may require enabling or approval in Visual Studio. Report unavailable tools or errors rather than guessing results.
 
